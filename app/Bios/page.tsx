@@ -14,7 +14,7 @@ const BioPage = () => {
           </figure>
           <div className="card-body text-justify">
             <h2 className="card-title">About Me</h2>
-            <p>Hello! My name is Lori Gavia and I am a recent grad from Cal Poly San Luis Obispo, where I studied Liberal Arts and Engineering with concentrations in Computer Graphics and Animation.
+            <p>TEST TEST TEST Hello! My name is Lori Gavia and I am a recent grad from Cal Poly San Luis Obispo, where I studied Liberal Arts and Engineering with concentrations in Computer Graphics and Animation.
               I have worked on all aspects of the 3D pipeline, (texturing, rigging, animation, etc), while specializing in asset creation. Working in cross-disciplinary teams in college, has allowed me to use these skills to create visually immersive
               and entertaining games and videos. Passionate about digital media and creative spaces in general, I love to see the work other people have done and am continuing to learn and grow as a technical artist.
             </p>
