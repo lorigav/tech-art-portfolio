@@ -87,15 +87,26 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       {project.highlightVideo && (
         <section className="mb-10">
           <h2 className="mb-4 text-xl font-semibold">Highlights</h2>
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            className="w-full rounded-lg"
-          >
-            <source src={project.highlightVideo} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          {project.highlightVideo.type === "youtube" ? (
+            <iframe
+              src={project.highlightVideo.src}
+              title={`${project.title} highlight video`}
+              className="aspect-video w-full rounded-lg"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          ) : (
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full rounded-lg"
+            >
+              <source src={project.highlightVideo.src} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          )}
         </section>
       )}
 
@@ -105,7 +116,16 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {project.developmentAssets.map((asset) => (
               <div key={asset.src} className="group relative rounded-lg">
-                {asset.type === "video" ? (
+                {asset.type === "youtube" ? (
+                  <iframe
+                    src={asset.src}
+                    title={asset.title}
+                    className="h-64 w-full rounded-lg"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ) : asset.type === "video" ? (
                   <video
                     controls
                     playsInline

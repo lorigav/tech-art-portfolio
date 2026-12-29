@@ -9,10 +9,11 @@ export type Project = {
   externalLink?: string;
   externalLinkLabel?: string;
   paperLink?: string;
-  highlightVideo?: string;
+  highlightVideo?: { type: "file" | "youtube"; src: string };
   developmentAssets?: (
     | { type: "image"; src: string; title: string }
     | { type: "video"; src: string; title: string }
+    | { type: "youtube"; src: string; title: string }
   )[];
   images: string[];
 };
@@ -46,7 +47,10 @@ export const Projects: Project[] = [
       "This was my Senior Project at Cal Poly where I created a pipeline for markerless (video-based) animal motion capture and transferring the data to a rigged 3d model in Blender. This was a solo project done over the span of 20 weeks where I was able to track joint positions of the dog I was tracking using DeepLabCut and then using Python scripting to retarget the data to a model I made in Blender. ",
     tools: "Blender, Maya, DeepLabCut, Python, GitHub",
     paperLink: "/images/LAES%20461_%20Senior%20Project%20Final%20Paper%20%286%29.pdf",
-    highlightVideo: "/images/mocap%20wo%20rig.mp4",
+    highlightVideo: {
+      type: "youtube",
+      src: "https://www.youtube.com/embed/bg8nSPAkd_g",
+    },
     images: ["/images/SenProjcover.png"],
   },
   {
@@ -60,11 +64,11 @@ export const Projects: Project[] = [
     tools: "Premiere Pro, DaVinci Resolve, Blender, Maya, Motion Capture, GitHub",
     externalLink: "https://laes.calpoly.edu/advanced-demo",
     externalLinkLabel: "Advanced Demonstration of the Expressive Technology Studios - Liberal Arts and Engineering Studies Program - Cal Poly, San Luis Obispo",
-    highlightVideo: "/images/highlight%20reel.mp4",
+    highlightVideo: { type: "youtube", src: "https://www.youtube.com/embed/ryH63Q_Cpt4" },
     developmentAssets: [
       {
-        type: "video",
-        src: "/images/ETS%20demo%20animatic%20full.mp4",
+        type: "youtube",
+        src: "https://www.youtube.com/embed/p1oi6Wlu_I4",
         title: "full storyboard of trailer with audio",
       },
       {
